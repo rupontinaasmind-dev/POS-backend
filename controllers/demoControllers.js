@@ -20,18 +20,18 @@ const submitDemo = async (req, res) => {
             <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
                 <h2>Thank You for Requesting a Demo!</h2>
                 <p>Hi ${firstName},</p>
-                <p>We've received your demo request for <strong>${companyName}</strong>. A Markt POS expert will reach out to you shortly at <strong>${phone}</strong> to schedule your 30-minute custom walkthrough.</p>
-                <p>We're excited to show you what Markt POS can do for your specialty market.</p>
+                <p>We've received your demo request for <strong>${companyName}</strong>. A Smart POS expert will reach out to you shortly at <strong>${phone}</strong> to schedule your 30-minute custom walkthrough.</p>
+                <p>We're excited to show you what Smart POS can do for your business.</p>
                 <br/>
                 <p>Best regards,</p>
-                <p><strong>The Markt POS Team</strong></p>
+                <p><strong>The Smart POS Team</strong></p>
             </div>
         `;
 
-        // Send email asynchronously to the user without blocking the response
-        sendEmail({
+        // Send email to the user (await to ensure it sends in serverless environments)
+        await sendEmail({
             email: email,
-            subject: "Your Markt POS Demo Request",
+            subject: "Your Smart POS Demo Request",
             html: htmlContent
         });
 
@@ -47,8 +47,8 @@ const submitDemo = async (req, res) => {
             </div>
         `;
 
-        sendEmail({
-            email: process.env.EMAIL_USER,
+        await sendEmail({
+            email: process.env.RECEIVER_EMAIL || process.env.EMAIL_USER,
             subject: `New Demo Request from ${companyName}`,
             html: adminHtmlContent
         });

@@ -28,18 +28,18 @@ const submitContact = async (req, res) => {
                 </blockquote>
                 <br/>
                 <p>Best regards,</p>
-                <p><strong>The Markt POS Team</strong></p>
+                <p><strong>The Smart POS Team</strong></p>
             </div>
         `;
 
-        // Send email asynchronously to the user without blocking the response
-        sendEmail({
+        // Send email to the user (await to ensure it sends in serverless environments)
+        await sendEmail({
             email: email,
-            subject: "Thank you for contacting Markt POS",
+            subject: "Thank you for contacting Smart POS",
             html: htmlContent
         });
 
-        // Send notification email asynchronously to the admin
+        // Send notification email to the admin
         const adminHtmlContent = `
             <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
                 <h2>New Contact Message Received</h2>
@@ -55,8 +55,8 @@ const submitContact = async (req, res) => {
             </div>
         `;
 
-        sendEmail({
-            email: process.env.EMAIL_USER,
+        await sendEmail({
+            email: process.env.RECEIVER_EMAIL || process.env.EMAIL_USER,
             subject: `New Contact Request from ${firstName} ${lastName}`,
             html: adminHtmlContent
         });
